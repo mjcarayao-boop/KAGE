@@ -82,7 +82,7 @@ export default function RegisterPage() {
         <div className="mb-10 text-center">
 
           <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#A8C18E]">
-            Fashion Space
+            KAGE
           </p>
 
           <h1 className="mt-5 text-4xl font-bold tracking-tight text-white">

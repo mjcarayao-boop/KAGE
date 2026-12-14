@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
@@ -16,6 +16,7 @@ interface LoginResponse {
   user: {
     id?: number;
     username?: string;
+    role?: string;
   };
 }
 
@@ -30,7 +31,7 @@ export default function LoginPage() {
 
   if (isChecking) return null;
 
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
     setLoading(true);
@@ -38,7 +39,10 @@ export default function LoginPage() {
     try {
       const data = await apiClient<LoginResponse>("/auth/login", {
         method: "POST",
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({
+          username: username.trim(),
+          password,
+        }),
       });
 
       if (!data.access_token) {
@@ -48,7 +52,9 @@ export default function LoginPage() {
       setTokens(data.access_token);
       router.replace(CONFIG.ROUTES.DASHBOARD);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Login failed.");
+      setError(
+        err instanceof Error ? err.message : "Login failed."
+      );
     } finally {
       setLoading(false);
     }
@@ -57,7 +63,6 @@ export default function LoginPage() {
   return (
     <main className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-[#101112] p-4 sm:p-8">
 
-      {/* FULL BACKGROUND */}
       <div
         className="fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat"
         style={{
@@ -68,10 +73,8 @@ export default function LoginPage() {
 
       <div className="fixed inset-0 -z-10 bg-black/65" />
 
-      {/* LOGIN CONTAINER */}
       <section className="w-full max-w-md rounded-3xl border border-white/15 bg-[#111314]/75 p-7 shadow-2xl backdrop-blur-2xl sm:p-10">
 
-        {/* BRAND */}
         <div className="mb-10 text-center">
 
           <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#A8C18E]">
@@ -88,7 +91,6 @@ export default function LoginPage() {
 
         </div>
 
-        {/* FORM */}
         <form onSubmit={handleLogin} className="space-y-6">
 
           {error && (
@@ -112,6 +114,7 @@ export default function LoginPage() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               required
+              autoComplete="username"
               placeholder="Enter your username"
               className="h-12 w-full rounded-lg border border-white/15 bg-white/[0.04] px-4 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-[#A8C18E]/70 focus:bg-white/[0.07]"
             />
@@ -133,6 +136,7 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
+              autoComplete="current-password"
               placeholder="Enter your password"
               className="h-12 w-full rounded-lg border border-white/15 bg-white/[0.04] px-4 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-[#A8C18E]/70 focus:bg-white/[0.07]"
             />
@@ -149,7 +153,6 @@ export default function LoginPage() {
 
         </form>
 
-        {/* REGISTER LINK */}
         <div className="mt-8 border-t border-white/10 pt-6 text-center">
 
           <p className="text-sm text-white/55">

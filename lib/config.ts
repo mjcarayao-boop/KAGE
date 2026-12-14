@@ -2,7 +2,7 @@
 export const CONFIG = {
   API_BASE_URL:
     process.env.NEXT_PUBLIC_API_BASE_URL ||
-    "https://backend-m48d.onrender.com",
+    "https://fashion-4fdf.onrender.com/api",
 
   STORAGE_KEYS: {
     ACCESS_TOKEN: "accessToken",
